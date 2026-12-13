@@ -1,6 +1,20 @@
 # Evaluating the skills
 
-Use the six [tasks](tasks) to compare architectural decisions and the amount of work they warrant. Keep the [grading criteria](criteria) out of the agent's context. Each task is self-contained.
+Use these [tasks](tasks) to compare architectural decisions and the amount of work they warrant. Keep the [grading criteria](criteria) out of the agent's context. Each task is self-contained.
+
+| Cases | What changes or comes under review |
+| --- | --- |
+| 01–02 | Meaning of checkout success |
+| 03–06 | Narrow retry, reporting gap, write migration and recovery capacity |
+| 07–08 | Staleness allowance versus a writer's receipt |
+| 09–10 | Shared versus unrelated cache misses |
+| 11–12 | Receiver's ability to recognize a repeated dispatch |
+| 13–14 | Whether a later event depends on a quarantined one |
+| 15–16 | Which acknowledged operations survived promotion |
+| 17–18 | Latest snapshot versus every business period |
+| 19–20 | Live values versus a fixed export |
+| 21–25 | Retry amplification, partitioning, rebuilding views, admission and access |
+| 26–30 | Quorum reads, ownership transfer, cache economics, multi-store recovery and cancellation |
 
 ## Check the package
 
@@ -10,13 +24,13 @@ Run from the repository root with Python 3 and PyYAML. If you have uv, you can u
 uv run --with pyyaml python evals/check.py
 ```
 
-With PyYAML already installed, use `python3 evals/check.py`. The [checker](check.py) verifies metadata, skill names, nonempty bodies, the local discovery path, local inline links, reference reachability, matching criteria and the single-line difference between tasks 01 and 02. It checks HTTPS link syntax only.
+With PyYAML already installed, use `python3 evals/check.py`. The [checker](check.py) verifies metadata, skill names, nonempty bodies, the local discovery path, local inline links, reference reachability, matching criteria and the single-line difference within each pair. It checks HTTPS link syntax only.
 
 Check client discovery separately. Start a new Codex session at the repository root and look for `system-design`, `service-contract` and `architecture-review` in the skills list. The trials below test selection from the supplied descriptions.
 
 ## Prepare two clean trials
 
-Use a fresh pair of directories outside the repository for each case from 01 through 06. For example, on macOS or Linux, run the following from a clean checkout.
+Use a fresh pair of directories outside the repository for each selected case. For example, on macOS or Linux, run the following from a clean checkout.
 
 ```sh
 runs="$(mktemp -d)"
@@ -27,6 +41,8 @@ printf '%s\n' "$runs"
 ```
 
 [prepare.py](prepare.py) copies the same task and document reader to each directory. The control gets an empty catalog. The other trial gets skill descriptions and a copy of the skills. Neither packet includes the grading criteria, repository history or sample answers.
+
+For a comparison across revisions, first commit the new cases with the original skills. Run the same preparation with `--skills` from that revision and from the candidate. Verify identical task and rubric files. Keep the no-skill answer as a separate control. Run each half of a paired case in its own fresh context. Check whether the changed condition actually matters to the verdict.
 
 Use the same model, settings, tools and budgets for both trials. Vary which condition runs first. Use a fresh context per trial, disable other domain instructions and restrict file access to the packet when possible. Replace PATH and SHA in the following brief with the absolute trial directory and the recorded revision.
 
@@ -50,4 +66,4 @@ Keep the assignment key, catalogs, reading logs, prior verdicts and preferred ou
 
 Reveal the assignment after recording the verdict. Check disputed findings against the evidence. Inspect reading logs separately for missed constraints or unnecessary work. In cases 01 and 02, check whether changing the promise changes when success can be reported. In case 06, compare the same time interval and include arrivals during recovery.
 
-Preserve the revisions, failures and missing evidence. After an edit, repeat affected cases on the same inputs. For a fresh test, set aside a new case before editing and run it only after freezing the skills. The six public cases are available for regression testing. Claims about consistent quality gains need additional unseen cases, repeated independent trials and calibration against human reviewers.
+Preserve the revisions, failures and missing evidence. After an edit, repeat affected cases on the same inputs. For a fresh test, set aside a new case before editing and run it only after freezing the skills. Keep raw runs and assignment keys outside the public kit. Claims about consistent quality gains need additional unseen cases, repeated independent trials and calibration against human reviewers.

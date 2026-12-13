@@ -8,7 +8,9 @@ Three Agent Skills for designing distributed systems, defining service contracts
 | --- | --- |
 | [`$system-design`](skills/system-design/SKILL.md) | “We're building a booking system. Sellers can change availability until payment. Which decisions belong in the same transaction?” |
 | [`$system-design`](skills/system-design/SKILL.md) | “Two teams have to release quota rules and usage tracking together. Should we merge the services or transfer write authority? Old clients will remain active for two weeks.” |
+| [`$system-design`](skills/system-design/SKILL.md) | “Our edge cache survived the outage, but a user saw the old address after saving. Which reads can we still serve?” |
 | [`$service-contract`](skills/service-contract/SKILL.md) | “The reply to a settings update got lost. Can the SDK retry if another tab has changed the same setting?” |
+| [`$service-contract`](skills/service-contract/SKILL.md) | “Two workers picked up the same job. Which one may publish the result? What if neither runs tomorrow?” |
 | [`$architecture-review`](skills/architecture-review/SKILL.md) | “Does this ADR guarantee recovery without gaps? Check that claim against the diagram and test results. Keep the review scoped to recovery.” |
 
 ## Use locally
@@ -36,7 +38,7 @@ In both cases, a lost reply leaves the outcome uncertain. The store can recover 
 
 ## Evaluation
 
-The [evaluation guide](evals/README.md) covers package validation and six repeatable tasks with separate grading criteria. It explains how to compare runs with and without the skills, grade anonymous answers and inspect which files the agent opened.
+The [evaluation guide](evals/README.md) covers package validation and 30 tasks with separate grading criteria. Eight pairs vary just one condition. Compare runs with and without the skills, grade anonymous answers and inspect which files the agent opened.
 
 ## License
 

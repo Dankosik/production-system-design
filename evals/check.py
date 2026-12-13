@@ -72,7 +72,8 @@ print(f"{len(external)} unique HTTPS links (syntax only)")
 tasks = root / "evals/tasks"
 for task in tasks.glob("*.md"):
     require((root / "evals/criteria" / task.name).is_file(), task, "missing rubric")
-first, second = [(tasks / f"0{n}.md").read_text(encoding="utf-8").splitlines()
-                 for n in (1, 2)]
-require(len(first) == len(second) and sum(a != b for a, b in zip(first, second)) == 1,
-        tasks, "paired inputs must differ by a single line")
+for start in (1, 7, 9, 11, 13, 15, 17, 19):
+    pair = [tasks / f"{n:02}.md" for n in (start, start + 1)]
+    first, second = [path.read_text(encoding="utf-8").splitlines() for path in pair]
+    require(len(first) == len(second) and sum(a != b for a, b in zip(first, second)) == 1,
+            pair[0], f"expected exactly one line to differ from {pair[1].name}")
