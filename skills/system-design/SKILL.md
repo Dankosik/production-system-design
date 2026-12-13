@@ -14,16 +14,17 @@ For a new system, sketch the smallest end-to-end path that could meet the promis
 
 ## Where could the decision turn?
 
-Open the material for that question. Stop when the evidence settles it.
+Start with the unresolved decision. Before opening another file, identify a conclusion it could reverse. Treat guarantees supplied by the task as inputs.
+
+If only the timing of a reply changes, go to [service contract](../service-contract/SKILL.md). Compare waiting with deferral there. What would an existing caller do on receiving the earlier reply? If a later requirement needed a stronger promise, which option would still work? Stop here when the authority and recovery path stay fixed.
 
 - Would the next rule change need two releases? [Boundaries](references/boundaries.md)
-- Can the caller stop waiting, repeat a request or learn a late outcome? [Service contract](../service-contract/SKILL.md)
-- Can competing writers or a stale read change the answer? [State and storage](references/state.md)
-- Will the system still meet its target during a burst or catch-up? [Load and recovery](references/load.md)
-- Can old and new versions safely coexist, transfer authority or turn back? [Transition](references/transition.md)
+- Is the conflict rule, storage choice or acceptable staleness undecided? [State and storage](references/state.md)
+- Does a capacity, cost or recovery target determine feasibility? [Load and recovery](references/load.md)
+- Must deployments overlap safely, transfer authority or reverse a cutover? [Transition](references/transition.md)
 
 ## How much work does this decision warrant?
 
-An understood, reversible choice under one owner may need only a recommendation and its limit. With a real fork, [compare the viable paths](references/compare.md). As harm, uncertainty, coordination across teams or the cost of reversal grows, challenge the consequential assumption before recommending a commitment. For independent work or a long investigation use [coordination](references/coordination.md).
+An understood, reversible choice under one owner may need only a recommendation and its limit. For competing allocations of responsibility, [compare the viable paths](references/compare.md). As harm, uncertainty, coordination across teams or the cost of reversal grows, challenge the consequential assumption before recommending a commitment. For independent work or a long investigation use [coordination](references/coordination.md).
 
 Choose the view that resolves the disagreement. A sequence can settle a lost reply. A table by phase can expose two writers. Before handing off a larger design, read it as the next service owner and the person on call. Reconcile the diagram, contract, failure outcome and rollout. Return a change of guarantee to its owner for decision.
