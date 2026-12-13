@@ -1,12 +1,12 @@
 # When can service safely resume?
 
-Separate how much acknowledged work may be lost (RPO) from how long the service may be impaired (RTO). State which failure domain the acknowledgement survives. Compare waiting for remote durability against latency and the ability to accept writes during a partition.
+Give the operator one reopening rule for the failures the agreement covers. Where do writes, authoritative reads and retries go? Keep additional failure scenarios separate from blockers. Distinguish tolerable loss (RPO) from recovery time (RTO).
 
 ## Two questions before promotion
 
-**Who can still change state?** A leader election selects a successor. Old connections, delayed commands and a paused former owner may still reach storage or an external recipient. Show where that resource rejects obsolete authority atomically with the effect. If using a fencing token, try the old command after the coordinator grants the new token but before the resource observes it. Even an idle resource may need to acknowledge a barrier. A lost barrier reply leaves handoff unproven.
+**Who can still change state?** After election, old connections, in-flight writes and paused workers can still reach the resource. Where does it reject obsolete authority atomically with the effect? Try an old command after the coordinator issues a new fencing token but before the recipient observes it. Even an idle resource may need to acknowledge a barrier. A lost reply leaves handoff unproven.
 
-**Which history will the successor serve?** Trace a confirmed write and its retry record through replication, persistence and application. Distinguish retained data from data ready for reads. A healthy replica or an empty queue cannot prove a complete history. If evidence is missing, identify what can still be served, which rights must be withheld and who can accept loss or delay.
+**Which history will the successor serve?** Trace a write and its retry record through replication, persistence and application. Retained data may still be unreadable. Health and lag alone cannot prove completeness. With gaps, identify safe service and who can accept loss or delay. Weigh remote durability for new acknowledgements against latency and availability during partitions.
 
 If multiple sites may write during a partition, try a locally legal change on each side and merge them. Can both promises still hold? Resolving a value by timestamp can erase an already acknowledged right.
 
@@ -16,4 +16,4 @@ Compare receipts, restored state, publication obligations, consumer positions an
 
 Crash the repair after a local change but before external confirmation. On restart, what prevents applying the change twice? Commit evidence of local application with the change or prove replay is safe. Track outstanding delivery separately until the recipient confirms it under the original identity. Stop on conflicting evidence. Verify through the client path under recovery traffic.
 
-When the former writer returns, keep it excluded. Preserve divergent records for reconciliation. Resynchronize it from the accepted history before any [handoff back](transition.md).
+Keep a returning writer excluded. Preserve divergent records and resynchronize from accepted history. For a disputed return procedure see [planned handoff](transition.md).

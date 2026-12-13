@@ -1,11 +1,11 @@
 # What could change the answer?
 
-Identify the decision owner, the promise and acceptable loss or delay. Separate current behavior from the target. Accept explicit scenario assumptions. Test claims made by a proposal.
+Identify the owner, promised outcome and tolerable loss or delay. Separate current behavior from requirements. Accept scenario assumptions. Test the proposal's claims.
 
 Use authorized read-only evidence. Advice grants no permission to edit, deploy, replay or experiment. Check available contracts, callers, schemas, configuration and operational data before asking. Cite decisive sources and versions. Distinguish observation, documented guarantees, deduction and estimates. Protect private data.
 
-Follow the most specific pointer for the unresolved choice. Before opening another guide, identify the question the first left open. A linked topic alone is no reason to follow it.
+Use the supplied facts directly. If they settle the question, stop. Follow a topic link only when a missing distinction could reverse the decision.
 
-When only the owner can trade promises, ask the question separating the choices and explain each consequence. Continue unaffected work. Label other assumptions.
+For an owner's trade-off ask what separates the choices and explain each consequence. Continue unaffected work. Label assumptions.
 
-Follow project conventions. Lead with the decision or open choice, evidence, price, remaining risk and reconsideration condition. A supported no-change answer is complete.
+Follow project conventions. Lead with the decision or open choice. Give evidence, price, remaining risk and what could change it. Keeping a sound design is valid.

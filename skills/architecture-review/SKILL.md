@@ -8,11 +8,11 @@ description: >-
 
 # Architecture review
 
-Which claim determines the verdict? Fix the proposal version and read the [decision and evidence](../system-design/references/decision.md). Stay within scope. With author history label the result self-review. For independent assignments or a long investigation use [coordination](../system-design/references/coordination.md).
+Fix the scope and version. Read [decision and evidence](../system-design/references/decision.md). With author history, label the result self-review. Use [coordination](../system-design/references/coordination.md) when arranging another review or handing off long work.
 
-Predict the required outcome, then trace the mechanism. Try a reachable [counterexample](references/challenge.md). Who must know the order and repair a failure?
+Predict the required outcome. Try a reachable [counterexample](references/challenge.md). Who must know the order and repair a failure?
 
-Stop if the supplied proposal settles the claim. For a remaining dispute go directly to the relevant evidence guide.
+If the trace settles the claim, give the verdict. For unresolved mechanics only, see the relevant guide.
 
 - [Retries](../service-contract/references/retry.md), [consumer progress](../service-contract/references/consumers.md) or [timers](../service-contract/references/scheduling.md)
 - [Consistency](../system-design/references/state.md), [caches](../system-design/references/cache.md) or [rebuilds](../system-design/references/projections.md)

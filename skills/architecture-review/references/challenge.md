@@ -1,11 +1,13 @@
 # Find the first divergence
 
-Derive the expected observation from the contract. Use the proposed mechanism to choose the disturbance. Start from a reachable state and keep the shortest history that matters. Delay one message, let a competing write commit, or restart between an effect and its acknowledgement. Respect the documented ordering and failure model.
+Derive the expected observation from the contract. Trace the shortest permitted history that challenges it. Delay a message, interleave a write or restart after an effect. For a deadline, distinguish time accounted for from time left to reach the last required observer.
 
 At the first divergence, show what each participant has durably recorded, what it believes, what the caller sees and what a restart can recover. Continue through the next retry or reconciliation. If eventual completion is promised, identify the progress assumption and test a permitted interruption that could strand work.
 
 ## Would the evidence catch the mistake?
 
-When a protection is decisive, remove just that protection in thought and replay the same history. Name the observation that changes. Also check a permitted operation still finishes. Rejecting everything can pass a safety check. If nothing changes, look for another guard, an unreachable history or a check too weak to discriminate.
+For a positive control, change only what should allow success. Keep the observer and remaining conditions fixed. A blanket refusal can pass a safety check.
 
-A trace permitted by a specified mechanism can contradict a promise. Silence about a mechanism leaves a question. Show how the answer would depend on the missing fact. A hypothetical mutation tests the argument. Label it separately from any executed test or incident.
+Remove a decisive guard in thought. Which observation changes? If none, look for another guard, an unreachable history or a weak check. During rollback, what still limits harm if that guard stays broken?
+
+A permitted trace can refute a claim. A missing fact leaves a question. Explain what depends on it. Distinguish thought experiments from executed tests and incidents.
