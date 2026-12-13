@@ -1,15 +1,15 @@
-# Which observation authorizes the next write?
+# Which histories can the caller observe?
 
-Choose storage from the operations. What must be read by key, range or history, joined, conditionally changed together, retained or erased? Estimate size, skew and write amplification at the required durability. Compare the existing store with a second representation only for a concrete shortfall. Include rebuild time, operational ownership and the cost of keeping two views consistent.
+## Can both writers win?
 
-## Try a conflicting history
+Both callers saw enough capacity. Where does one lose the right to proceed? Name what the system checks, when it checks it and which competing writes it covers. Even individually linearizable reads and writes leave a gap between checking and acting.
 
-Let two callers read the same admissible state. Commit one change before the other writes. Which predicate is checked again at commit, over which rows or partitions? A unique constraint can exclude two claims to one key. A total across different keys may still be violated. Verify the actual isolation level, conflict handling and retry scope. Retrying the whole transaction may repeat effects outside it.
+Trace the atomic unit through every writer, including imports and stored routines. A unique request ID excludes repeating that ID. Two distinct requests can still claim the same resource. Try writes to different rows constrained by one total. Compare a shared conditional change with serializable execution and whole-operation retry, or [disjoint rights](partitioning.md) across stores.
 
-Locate the durable record that resolves an uncertain commit. An absent row on a lagging replica cannot establish failure. Check what an acknowledged write survives under the configured replication and promotion policy. Separate the maximum tolerable data loss from the time to restore service.
+Check both replies and a fresh observation after commit or abort. Locate actual transaction boundaries, including implicit commits and partial rollbacks. A trigger can run before a later abort. Identify any external action that survives it. If the commit reply is lost, seek [outcome evidence](../../service-contract/references/retry.md) before repeating effects. For PostgreSQL use postgres-transaction or postgres-schema when available to check enforcement on the actual engine.
 
-## Can this reader use a copy?
+## How fresh must this read be?
 
-Name the decisions that tolerate stale data, in units the caller understands. Follow a write, invalidation and late refill in that order. A cache lifetime alone may bound neither source lag nor the age of a refilled value. Decide whether to use a version floor, fall back to the authority, label the result stale or decline the operation. Price a cold cache and unavailable origin together.
+Try a different replica or gateway after a successful operation. Must the reader see their own write, retain the newest version already seen, or observe every change completed before this read? Scope that promise to a session, object or transaction. A serial order of transactions alone need not preserve real-time order. Eventual convergence alone sets no time bound.
 
-For a derived view, define a consistent starting point, change order per key, deletions, gap detection and the check against the source after rebuild. For shared data, carry the authorized tenant and resource scope into keys, indexes, exports, diagnostics and repair. Check what a reader can still see after permission changes.
+For a fixed set of N replicas, R + W > N gives overlap between a read of R and a completed write to W. Check membership, version selection and visibility of partial writes. Can a read expose an unfinished write that the next read misses? For a version floor, establish where it survives a reconnect and what happens when no eligible copy answers in time. Absence on a lagging copy cannot settle an uncertain write.

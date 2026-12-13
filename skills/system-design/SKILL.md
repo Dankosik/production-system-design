@@ -1,27 +1,33 @@
 ---
 name: system-design
 description: >-
-  Design a new system or change an existing architecture. Use when deciding where
-  to split or merge services, who may write data, whether to remove a blocking
-  call, how to handle peak load, or how to migrate without losing work.
+  Design or change a distributed system. Use for service boundaries, removing a
+  blocking call, stale reads and caches, sharding, overload, failover, rebuilding
+  data or resuming an export, and moving write authority between services.
 ---
 
 # System design
 
-What can a user safely do after the system replies? Start with the [decision and evidence](references/decision.md). Locate the operation that earns that reply and the team that can change its rules.
+What can a user safely do after the system replies? Start with the [decision and evidence](references/decision.md). Locate the operation that earns that reply and its owner.
 
 For a new system, sketch the smallest end-to-end path that could meet the promise. Mark what must change together and what can wait. For an existing system, follow one real operation through its callers, stores and background work. Keep a working path in contention. For a verdict on a fixed proposal use [architecture review](../architecture-review/SKILL.md).
 
 ## Where could the decision turn?
 
-Start with the unresolved decision. Before opening another file, identify a conclusion it could reverse. Treat guarantees supplied by the task as inputs.
+Accept explicit scenario assumptions. A proposal's claim still needs evidence. Open a reference only if it could change the answer.
 
-If only the timing of a reply changes, go to [service contract](../service-contract/SKILL.md). Compare waiting with deferral there. What would an existing caller do on receiving the earlier reply? If a later requirement needed a stronger promise, which option would still work? Stop here when the authority and recovery path stay fixed.
+If only response timing changes, use [service contract](../service-contract/SKILL.md). Compare waiting and deferral for an existing caller and a stronger future promise. Stop there when authority and recovery stay fixed.
 
 - Would the next rule change need two releases? [Boundaries](references/boundaries.md)
-- Is the conflict rule, storage choice or acceptable staleness undecided? [State and storage](references/state.md)
-- Does a capacity, cost or recovery target determine feasibility? [Load and recovery](references/load.md)
-- Must deployments overlap safely, transfer authority or reverse a cutover? [Transition](references/transition.md)
+- Can both writers win, or can a reader go backwards? [State and consistency](references/state.md)
+- Can we reuse this value or survive losing the cache? [Caching](references/cache.md)
+- Which key distributes the work without splitting a rule? [Storage and partitioning](references/partitioning.md)
+- Can a rebuild miss changes or repeat external actions? [Projections and event versions](references/projections.md)
+- Can a long read resume or a former member still download it? [Exports and access](references/exports.md)
+- Will peak load, retries or catch-up exhaust capacity? [Load and overload](references/load.md)
+- Can the standby take writes or several stores recover together? [Failover and restore](references/recovery.md)
+- Can different releases coexist or a planned cutover be reversed? [Transition](references/transition.md)
+- Can work be duplicated or missed? [Consumers](../service-contract/references/consumers.md) or [schedules](../service-contract/references/scheduling.md)
 
 ## How much work does this decision warrant?
 
