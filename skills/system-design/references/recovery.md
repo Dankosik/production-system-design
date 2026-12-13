@@ -12,6 +12,8 @@ If multiple sites may write during a partition, try a locally legal change on ea
 
 ## Restore across stores
 
-Compare receipts, restored state, publication obligations, consumer positions and actual recipient outcomes. Find both missing and already completed effects. Reconstruct only from retained evidence. Who owns repair if another operator starts it or the repair itself crashes? Isolate repair from concurrent dispatch, checkpoint confirmed work and reconcile under original identities. Stop on conflicting outcomes. Verify through the client path under recovery traffic.
+Compare receipts, restored state, publication obligations, consumer positions and actual recipient outcomes. Find both missing and already completed effects. Isolate repair from concurrent dispatch and competing repair workers.
+
+Crash the repair after a local change but before external confirmation. On restart, what prevents applying the change twice? Commit evidence of local application with the change or prove replay is safe. Track outstanding delivery separately until the recipient confirms it under the original identity. Stop on conflicting evidence. Verify through the client path under recovery traffic.
 
 When the former writer returns, keep it excluded. Preserve divergent records for reconciliation. Resynchronize it from the accepted history before any [handoff back](transition.md).
