@@ -14,4 +14,4 @@ Interrupt before the effect, after it and before acknowledgement. Early acknowle
 
 For ordered input, track the first unfinished delivered item per partition. The largest completed offset can skip a gap. Check whether later effects are allowed to become visible out of order. Limit outstanding claims to work the receiver can sustain.
 
-A poison record can move to quarantine only with recoverable identity, payload, cause and a repair owner. If later changes depend on it, hold that key. Let independent work proceed. On redrive check deduplication retention, original order and spare capacity. Keep delivery progress and business completeness distinct until reconciliation.
+If a record cannot be processed, what survives acknowledgement? Preserve a recoverable gap and the original identity. Hold dependent effects while independent work proceeds. Show who can correct the record, how replay survives another crash and when the history is complete. Check the replay window against duplicate protection. For a large backlog, budget [recovery capacity](../../system-design/references/load.md).
