@@ -1,9 +1,11 @@
-# What would change the answer?
+# What could change the answer?
 
-Identify whose decision this is, what the user is promised, and which losses or delays are acceptable under which conditions. Separate today's behavior from the target. Follow project conventions. Use authorized read-only evidence. A proposal grants no permission to edit, deploy, replay work or run an experiment.
+Identify the decision owner, the promise and acceptable loss or delay. Separate current behavior from the target. Accept explicit scenario assumptions. Test claims made by a proposal.
 
-Check available contracts, callers, schemas, configuration and operational data before asking. Cite the decisive revision, section or observation window. Distinguish an observed result, a documented guarantee under specific settings, a deduction and an estimate. Keep private data out of examples.
+Use authorized read-only evidence. Advice grants no permission to edit, deploy, replay or experiment. Check available contracts, callers, schemas, configuration and operational data before asking. Cite decisive sources and versions. Distinguish observation, documented guarantees, deduction and estimates. Protect private data.
 
-If only the owner can trade one promise for another, ask the smallest question that separates the choices and give the consequence of each. Continue unaffected work. Expose other assumptions and what would invalidate them.
+Follow the most specific pointer for the unresolved choice. Before opening another guide, identify the question the first left open. A linked topic alone is no reason to follow it.
 
-Lead with the recommendation or unresolved choice. Make the evidence, price, residual risk and condition for reconsideration easy to find. A supported decision to leave things alone is complete.
+When only the owner can trade promises, ask the question separating the choices and explain each consequence. Continue unaffected work. Label other assumptions.
+
+Follow project conventions. Lead with the decision or open choice, evidence, price, remaining risk and reconsideration condition. A supported no-change answer is complete.

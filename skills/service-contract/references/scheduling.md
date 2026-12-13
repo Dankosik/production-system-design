@@ -1,6 +1,8 @@
 # What should have happened while nobody was running?
 
-Define the obligation independently of scheduler attempts. Does only the newest complete snapshot matter, or is a separate result due for every business period? Specify the clock, time zone and what a missing or repeated local hour means. A delayed timer must still be entitled to act. Recheck the relevant version, state and deadline after an extension or cancellation.
+Define the obligation independently of scheduler attempts. Does only the newest complete snapshot matter, or is a separate result due for every business period? Specify the clock, time zone and what a missing or repeated local hour means.
+
+Pause a timer after its final eligibility check. Let a cancellation or extension succeed, then resume dispatch. Where do they compete atomically on version, state and deadline? Deduplication can still admit the first stale command. If dispatch wins, what can the caller still cancel? Moving the cutoff earlier changes the agreement.
 
 ## Try zero launches and two
 

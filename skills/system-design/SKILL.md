@@ -8,29 +8,26 @@ description: >-
 
 # System design
 
-What can a user safely do after the system replies? Start with the [decision and evidence](references/decision.md). Locate the operation that earns that reply and its owner.
+What can a user safely do after the reply? Start with the [decision and evidence](references/decision.md). Locate the operation that earns that reply and its owner.
 
-For a new system, sketch the smallest end-to-end path that could meet the promise. Mark what must change together and what can wait. For an existing system, follow one real operation through its callers, stores and background work. Keep a working path in contention. For a verdict on a fixed proposal use [architecture review](../architecture-review/SKILL.md).
+For a new system, sketch the smallest end-to-end path. What must change together? What can wait? In an existing system follow one real call through storage and background work. Keep a working path in contention.
 
-## Where could the decision turn?
+## What could reverse the decision?
 
-Accept explicit scenario assumptions. A proposal's claim still needs evidence. Open a reference only if it could change the answer.
+If only response timing changes, [compare waiting and deferral](../service-contract/SKILL.md) for existing callers and a stronger future promise. For a fixed proposal use [architecture review](../architecture-review/SKILL.md).
 
-If only response timing changes, use [service contract](../service-contract/SKILL.md). Compare waiting and deferral for an existing caller and a stronger future promise. Stop there when authority and recovery stay fixed.
+- Who must release together? [Boundaries](references/boundaries.md)
+- Can both writers win or reads regress? [Consistency](references/state.md)
+- Can we reuse this value? [Caching](references/cache.md)
+- Where does the hottest key land? [Storage and partitioning](references/partitioning.md)
+- Can we rebuild from history? [Projections](references/projections.md)
+- Can a reader resume or lose access? [Exports](references/exports.md)
+- Will retries or catch-up exhaust capacity? [Load](references/load.md)
+- Can a standby take writes? [Recovery](references/recovery.md)
+- Can we reverse a planned cutover? [Transition](references/transition.md)
 
-- Would the next rule change need two releases? [Boundaries](references/boundaries.md)
-- Can both writers win, or can a reader go backwards? [State and consistency](references/state.md)
-- Can we reuse this value or survive losing the cache? [Caching](references/cache.md)
-- Which key distributes the work without splitting a rule? [Storage and partitioning](references/partitioning.md)
-- Can a rebuild miss changes or repeat external actions? [Projections and event versions](references/projections.md)
-- Can a long read resume or a former member still download it? [Exports and access](references/exports.md)
-- Will peak load, retries or catch-up exhaust capacity? [Load and overload](references/load.md)
-- Can the standby take writes or several stores recover together? [Failover and restore](references/recovery.md)
-- Can different releases coexist or a planned cutover be reversed? [Transition](references/transition.md)
-- Can work be duplicated or missed? [Consumers](../service-contract/references/consumers.md) or [schedules](../service-contract/references/scheduling.md)
+## How much work is warranted?
 
-## How much work does this decision warrant?
+A reversible local choice may need only a recommendation and its limit. [Compare](references/compare.md) competing allocations of responsibility. As harm, uncertainty, team count or reversal cost grows, challenge the decisive assumption. For long investigations or independent work use [coordination](references/coordination.md).
 
-An understood, reversible choice under one owner may need only a recommendation and its limit. For competing allocations of responsibility, [compare the viable paths](references/compare.md). As harm, uncertainty, coordination across teams or the cost of reversal grows, challenge the consequential assumption before recommending a commitment. For independent work or a long investigation use [coordination](references/coordination.md).
-
-Choose the view that resolves the disagreement. A sequence can settle a lost reply. A table by phase can expose two writers. Before handing off a larger design, read it as the next service owner and the person on call. Reconcile the diagram, contract, failure outcome and rollout. Return a change of guarantee to its owner for decision.
+Choose the view that settles the question. Before handing off a larger design, reconcile diagrams, contracts, failure outcomes and rollout as the next service owner and the person on call. Return changes of guarantee to their owner.

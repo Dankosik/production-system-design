@@ -4,7 +4,7 @@ Agree on membership, values and order separately. A live list may follow a movin
 
 Separate a position in an ordered query, a cursor held by the database session and a durable checkpoint in the delivered file. Which survives a lost connection? Resume from a stable total order only if it preserves the promised result. Stop after writing a page but before recording progress. How will the reader avoid a gap or duplicate?
 
-Compare a bounded snapshot with retained history or a materialized file. Price connection occupancy, old versions, bandwidth, storage and expiry. If the required past values no longer exist, explain what a new export would mean. For PostgreSQL, consult postgres-query when available and verify session and driver behavior.
+Compare bounded pages, a retained snapshot, version history or a materialized file. What resources stay occupied between reads? Price connection time, retained versions, bandwidth, storage and expiry. If the required past values no longer exist, explain what a new export would mean. For PostgreSQL, consult postgres-query when available and verify session and driver behavior.
 
 ## Who can still read it?
 

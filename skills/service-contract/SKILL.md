@@ -10,13 +10,13 @@ description: >-
 
 The write committed and the reply disappeared. What will the next attempt observe? Start with the [decision and evidence](../system-design/references/decision.md).
 
-Separate how the request travels, what the caller waits for and who can confirm the business effect. Locate the durable fact that permits each response. Follow success, definite refusal and an unknown result to the caller's next safe action. A timeout ends a wait. The work may still complete.
+Separate delivery, what the caller waits for and who can confirm the effect. Identify the durable fact behind each reply. Follow success, refusal and an unknown outcome to the caller's next safe action. A timeout ends a wait. Work can continue.
 
-- Can the same intent arrive twice, or after another change? [Retry and identity](references/retry.md)
-- Can the caller stop waiting, especially on an older client? [Delivery](references/delivery.md)
-- Can a second worker act, a message block a stream or a checkpoint skip work? [Consumers](references/consumers.md)
-- Can a timer fire late or a run be missed or repeated? [Scheduled work](references/scheduling.md)
-- Must a new reader replay old events? [Projections and versions](../system-design/references/projections.md)
-- Must several effects complete or be repaired together? [Partial success](references/workflow.md)
+- Same intent after another change? [Retry and identity](references/retry.md)
+- Can an older client stop waiting? [Delivery](references/delivery.md)
+- Duplicate workers, blocked messages or skipped records? [Consumers](references/consumers.md)
+- Late timers or missing runs? [Scheduling](references/scheduling.md)
+- Replaying historical formats? [Projections](../system-design/references/projections.md)
+- Several effects to finish or repair together? [Partial success](references/workflow.md)
 
-If one operation settles the question, answer at that boundary. Say what remains safe, why and when that would change. If the proposal reallocates ownership or changes the whole process, take those facts to [system design](../system-design/SKILL.md).
+Stop at one contract when it settles the question. Revisit [system design](../system-design/SKILL.md) if responsibility must move.
