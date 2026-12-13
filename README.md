@@ -1,41 +1,42 @@
 # production-system-design
 
-Agent Skills for designing distributed systems, defining service contracts and reviewing architecture proposals. The [skills](skills) are in English. The research and evaluation notes are in Russian.
+Three Agent Skills for designing distributed systems, defining service contracts and reviewing architecture proposals. Start with what a caller can rely on, who can authorize a change and how the on-call engineer can establish the outcome after a failure.
 
-Три Agent Skills для архитектурных решений. Помогают определить, что можно обещать пользователю, кто вправе изменить состояние и как команда установит итог при сбое. Рабочие инструкции написаны на английском. Запрос и ответ могут быть на русском.
+## Choose a skill
 
-## Как начать
+| Skill | Example request |
+| --- | --- |
+| [`$system-design`](skills/system-design/SKILL.md) | “We're building a booking system. Sellers can change availability until payment. Which decisions belong in the same transaction?” |
+| [`$system-design`](skills/system-design/SKILL.md) | “Two teams have to release quota rules and usage tracking together. Should we merge the services or transfer write authority? Old clients will remain active for two weeks.” |
+| [`$service-contract`](skills/service-contract/SKILL.md) | “The reply to a settings update got lost. Can the SDK retry if another tab has changed the same setting?” |
+| [`$architecture-review`](skills/architecture-review/SKILL.md) | “Does this ADR guarantee recovery without gaps? Check that claim against the diagram and test results. Keep the review scoped to recovery.” |
+
+## Use locally
 
 ```sh
 git clone https://github.com/Dankosik/production-system-design.git
 cd production-system-design
 ```
 
-Откройте корень этого репозитория в новой сессии Codex. Локальный каталог [`.agents/skills`](.agents/skills) указывает на [skills](skills). Вызовите навык по имени или опишите задачу. Установка в профиль не требуется.
+Open a new Codex session at the repository root. [`.agents/skills`](.agents/skills) points to [skills](skills), so you can mention a skill by name or describe the decision in your own words. No profile installation is required.
 
-| Намерение | Пример запроса |
-| --- | --- |
-| [`$system-design`](skills/system-design/SKILL.md) | «Проектируем площадку бронирования с нуля. Продавец может менять расписание до оплаты. Какие решения должны оставаться в одной транзакции?» |
-| [`$system-design`](skills/system-design/SKILL.md) | «Две команды выпускают лимиты и списания вместе. Стоит их объединить или перенести право записи? До двух недель будут работать старые клиенты». |
-| [`$service-contract`](skills/service-contract/SKILL.md) | «Ответ на сохранение фильтра потерялся. Безопасно ли повторить запрос, если в другой вкладке уже выбрали новый фильтр?» |
-| [`$architecture-review`](skills/architecture-review/SKILL.md) | «Проверь утверждение ADR о восстановлении без пропусков. Вот версия проекта, схема и результаты испытаний. Ограничься этим обещанием». |
+For work in another project, give the agent a readable path to the relevant `SKILL.md`. This also works if your checkout does not support symbolic links. Keep all three folders together under `skills/` so that relative references resolve. The skills work without Python or the evaluation suite.
 
-Если работа идёт в другом проекте, можно дать агенту доступный абсолютный путь к нужному SKILL.md. Например, «Прочитай /путь/к/production-system-design/skills/system-design/SKILL.md и примени к контрактам в текущем проекте. Только анализ». На клиенте без поддержки символьных ссылок используйте прямой путь. При переносе сохраняйте все три соседние папки из skills. Рабочие ссылки связывают их между собой. Для обычного вызова не нужны Python, исследование и оценочные материалы.
+Share the constraints and primary sources that matter. For independent review, use a fresh context with the original question, a fixed proposal and supporting evidence. Leave out the author's preferred verdict. Label a check performed with the author's history as self-review.
 
-Дайте агенту исходную задачу, доступные первичные данные и жёсткие ограничения. Для независимого ревью откройте чистое окно с фиксированным проектом и первичными данными, без выводов автора. Доступ к чтению не разрешает менять сервисы, запускать миграции или повторять операции. При отсутствии независимости проверка остаётся самопроверкой.
+The skills support read-only analysis. A recommendation does not authorize implementation, deployment or replay of live operations.
 
-## Один вопрос, два договора
+## One question, two promises
 
-> Можно ли убрать ожидание ответа от сервиса остатков?
+> Can checkout stop waiting for Inventory?
 
-Если магазин обещает принять заявку в обработку, в [первой задаче](evals/tasks/01.md) допустим успех обеим заявкам сразу после устойчивой записи, которую уже подбирает исполнитель. Если магазин [обещает закрепить товар](evals/tasks/02.md), успех возможен только для заявки с подтверждённым резервом. Более ранний ответ может сообщить о ходе обработки, когда клиент умеет его отличать от успеха. В обоих случаях потеря ответа после записи требует найти исходную заявку и получить решение по прежнему ID. Доставка может остаться прежней.
+If success means [accepted for processing](evals/tasks/01.md), the store can acknowledge both buyers once it has durably recorded work that its existing worker can resume. If success means [the item is yours](evals/tasks/02.md), only the buyer with a confirmed reservation can receive that assurance. An earlier response can report progress if clients understand the difference.
 
-## Как проверить и развивать
+In both cases, a lost reply leaves the outcome uncertain. The store can recover the original request and ask Inventory for the result under the same ID. Both designs can use the same transport.
 
-- [Основания архитектурных решений](research/architecture.md) связывают гарантии и ограничения с первичными источниками.
-- [Разбор инструкций](research/instructions.md) фиксирует ревизии Rust и React, стоимость этапов и причины изменений.
-- [Воспроизведение проверок](evals/README.md) описывает локальную проверку и парные испытания с раздельными входами и критериями.
-- [Результаты](evals/results.md) содержат сравнение, ограничения и ссылки на исходные ответы. Данные одной серии не устанавливают прирост качества модели.
+## Evaluation
+
+The [evaluation guide](evals/README.md) covers package validation and six repeatable tasks with separate grading criteria. It explains how to compare runs with and without the skills, grade anonymous answers and inspect which files the agent opened.
 
 ## License
 
