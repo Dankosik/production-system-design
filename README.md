@@ -1,8 +1,15 @@
 # production-system-design
 
+Agent Skills for designing distributed systems, defining service contracts and reviewing architecture proposals. The [skills](skills) are in English. The research and evaluation notes are in Russian.
+
 Три Agent Skills для архитектурных решений. Помогают определить, что можно обещать пользователю, кто вправе изменить состояние и как команда установит итог при сбое. Рабочие инструкции написаны на английском. Запрос и ответ могут быть на русском.
 
 ## Как начать
+
+```sh
+git clone https://github.com/Dankosik/production-system-design.git
+cd production-system-design
+```
 
 Откройте корень этого репозитория в новой сессии Codex. Локальный каталог [`.agents/skills`](.agents/skills) указывает на [skills](skills). Вызовите навык по имени или опишите задачу. Установка в профиль не требуется.
 
@@ -29,3 +36,7 @@
 - [Разбор инструкций](research/instructions.md) фиксирует ревизии Rust и React, стоимость этапов и причины изменений.
 - [Воспроизведение проверок](evals/README.md) описывает локальную проверку и парные испытания с раздельными входами и критериями.
 - [Результаты](evals/results.md) содержат сравнение, ограничения и ссылки на исходные ответы. Данные одной серии не устанавливают прирост качества модели.
+
+## License
+
+Dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option.
