@@ -8,7 +8,7 @@ description: >-
 
 # Architecture review
 
-Fix the scope and version. Read [decision and evidence](../system-design/references/decision.md). With author history, label the result self-review. Use [coordination](../system-design/references/coordination.md) when arranging another review or handing off long work.
+Fix the scope and version. Read [decision and evidence](../system-design/references/decision.md). With author history, label the result self-review. For independent work use the [review handoff](../system-design/references/handoff.md). For long work use [checkpoints](../system-design/references/coordination.md).
 
 Predict the required outcome. Try a reachable [counterexample](references/challenge.md). Who must know the order and repair a failure?
 

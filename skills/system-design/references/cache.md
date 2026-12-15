@@ -12,4 +12,4 @@ With cache-aside the application handles misses. With read-through the cache loa
 
 Compare no cache, per-process reuse and a shared tier on the traffic each would actually see. Price saved origin work against lookups, fills, invalidations and fixed cost. Measure the next tier's hit rate among misses from the previous tier.
 
-Replay a hot key and a burst of unrelated keys. Can callers share one in-flight fetch across the whole fleet? Bound waiters and response fan-out. Jitter can spread expiry across keys. Check [origin capacity](load.md) during a cold start, including retries, bypass and refresh. Name what limits that traffic before the origin saturates.
+Replay a hot key and a burst of unrelated keys. Can callers share one in-flight fetch across the whole fleet? Bound waiters and response fan-out. Jitter can spread expiry across keys. Check [origin admission](admission.md) during a cold start, including retries, bypass and refresh. Name what limits that traffic before the origin saturates.
