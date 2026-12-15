@@ -1,6 +1,6 @@
 # Find the first divergence
 
-Derive the expected observation from the contract. Trace the shortest permitted history that challenges it. Delay a message, interleave a write or restart after an effect. For a deadline, distinguish time accounted for from time left to reach the last required observer.
+Start with the promise a caller could reasonably infer from the proposal. Derive the expected observation from the contract. Treat a misleading label as a reason to investigate. A defect needs a reachable contradiction. Trace the shortest permitted history that challenges it. Delay a message, interleave a write or restart after an effect. For a deadline, distinguish time accounted for from time left to reach the last required observer.
 
 At the first divergence, show what each participant has durably recorded, what it believes, what the caller sees and what a restart can recover. Continue through the next retry or reconciliation. If eventual completion is promised, identify the progress assumption and test a permitted interruption that could strand work.
 
