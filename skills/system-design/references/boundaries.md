@@ -2,7 +2,7 @@
 
 Pick a business operation and a likely change to its rule. Trace who can accept it, who can reject it, the facts they must see together and the transaction that enforces it. Include imports, support tools and scheduled work if they can make the same decision. Distinguish the team accountable for a rule from the process that runs it and the store holding a copy.
 
-Try changing the rule in one place. What must a caller know about order, retry and repair to get it right? If several callers implement the sequence, move the decision behind one operation. If a shared table lets a second writer bypass it, a network boundary alone buys little.
+Start where a maintainer would find the rule from a reported failure. Which other entry points must change with it, and which only happen to agree today? Use the actual promises to draw that boundary. What must a caller know about order, retry and repair to get it right? If several callers implement the sequence, move the decision behind one operation. If a shared table lets a second writer bypass it, a network boundary alone buys little.
 
 ## What does distribution buy here?
 
