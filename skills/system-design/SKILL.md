@@ -22,7 +22,9 @@ If only response timing changes, [compare waiting and deferral](../service-contr
 - Where does the hottest key land? [Storage and partitioning](references/partitioning.md)
 - Can we rebuild from history? [Projections](references/projections.md)
 - Can a reader resume or lose access? [Exports](references/exports.md)
-- Will retries or catch-up exhaust capacity? [Load](references/load.md)
+- What limits throughput or latency? [Load](references/load.md)
+- Can callers overload the dependency? [Admission and retries](references/admission.md)
+- Can old work finish on time? [Catch-up](references/catch-up.md)
 - Can a standby take writes? [Recovery](references/recovery.md)
 - Can we reverse a planned cutover? [Transition](references/transition.md)
 
