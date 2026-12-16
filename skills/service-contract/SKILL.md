@@ -19,4 +19,4 @@ Separate delivery, what the caller waits for and who can confirm the effect. Ide
 - Replaying historical formats? [Projections](../system-design/references/projections.md)
 - Several effects to finish or repair together? [Partial success](references/workflow.md)
 
-Stop at one contract when it settles the question. Revisit [system design](../system-design/SKILL.md) if responsibility must move.
+Stop at one contract when it settles the question. Revisit [system design](../system-design/SKILL.md) if responsibility must move. When callers, consumers or failure paths span disjoint sources or warrant an independent check, use [coordination](../system-design/references/coordination.md).

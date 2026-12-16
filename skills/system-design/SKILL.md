@@ -30,8 +30,6 @@ If only response timing changes, [compare waiting and deferral](../service-contr
 
 ## How much work is warranted?
 
-A reversible local choice may need only a recommendation and its limit. [Compare](references/compare.md) competing allocations of responsibility. As harm, uncertainty, team count or reversal cost grows, challenge the decisive assumption.
-
-What evidence could change the choice and be gathered in parallel? When authorized and worth the handoff, use subagents for those questions. Keep coupled decisions together. For parallel, independent or long work use [coordination](references/coordination.md).
+A reversible local choice may need only a recommendation and its limit. [Compare](references/compare.md) competing allocations of responsibility. As harm, uncertainty, team count or reversal cost grows, challenge the decisive assumption. When disjoint sources, multiple uncertainties, long work or high reversal cost warrant splitting attention, structured checkpoints or independent checks, use [coordination](references/coordination.md).
 
 Choose the view that settles the question. Before handing off a larger design, reconcile diagrams, contracts, failure outcomes and rollout as the next service owner and the person on call. Return changes of guarantee to their owner.
