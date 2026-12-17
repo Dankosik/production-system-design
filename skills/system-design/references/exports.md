@@ -2,9 +2,9 @@
 
 Agree on membership, values and order separately. A live list may follow a moving set. A statement as of a cutoff may need every value frozen. A list of IDs preserves only membership. Try changing a sort key, deleting an unread row and correcting an amount between pages.
 
-Separate a position in an ordered query, a cursor held by the database session and a durable checkpoint in the delivered file. Which survives a lost connection? Resume from a stable total order only if it preserves the promised result. Stop after writing a page but before recording progress. How will the reader avoid a gap or duplicate?
+Separate a position in an ordered query, a cursor held by the database session and a durable checkpoint in the delivered file. Which survives a lost connection? Resume from a stable **keyset cursor** (rather than drifting offsets) only if total order preserves the promised result. Stop after writing a page but before recording progress. How will the reader avoid a gap or duplicate?
 
-Compare bounded pages, a retained snapshot, version history or a materialized file. What resources stay occupied between reads? Price connection time, retained versions, bandwidth, storage and expiry. If the required past values no longer exist, explain what a new export would mean. For PostgreSQL, consult postgres-query when available and verify session and driver behavior.
+Compare bounded pages, a retained snapshot, version history or a materialized file. What resources stay occupied between reads? Price connection time, retained versions, bandwidth, storage and expiry. If the required past values no longer exist, explain what a new export would mean. Verify snapshot lifetime, cursor stability, and driver behavior on the actual database engine (using an engine-specific skill when installed).
 
 ## Who can still read it?
 

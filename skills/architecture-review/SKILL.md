@@ -1,21 +1,36 @@
 ---
 name: architecture-review
 description: >-
-  Review an existing architecture, ADR, diagram or migration proposal. Use when
-  asked whether a design holds up, where it can fail, or whether its evidence
-  supports a claimed guarantee.
+  Review an existing architecture, ADR, RFC, design doc, diagram, or migration
+  proposal. Use when asked whether a design holds up, where it can fail, whether
+  its evidence supports a claimed guarantee, or whether proposed complexity is
+  justified.
 ---
 
 # Architecture review
 
-Fix the scope and version. Read [decision and evidence](../system-design/references/decision.md). With author history, label the result self-review. For independent work use the [independent handoff](../system-design/references/handoff.md). For multi-surface or long reviews use [coordination](../system-design/references/coordination.md).
+Fix the review scope, proposal version, and claimed guarantees first. Read-only analysis—advice grants no permission to edit, deploy, replay, or experiment; protect private data. Distinguish observed evidence, documented guarantees, assumptions, and thought experiments. With author history in context, label the result **self-review**; for multi-surface reviews or an independent pass, use [coordination](../system-design/references/coordination.md).
 
-Predict the required outcome. Try a reachable [counterexample](references/challenge.md). Who must know the order and repair a failure?
+## Find the first divergence
 
-If the trace settles the claim, give the verdict. For unresolved mechanics only, see the relevant guide.
+Start with the promise a caller could reasonably infer from the proposal (treat a misleading label as a reason to investigate). A defect needs a **reachable counterexample**: trace the shortest permitted history that breaks the promise—delay a message, interleave a write, or restart after an effect. For a deadline, separate elapsed time from time needed to reach the last required observer.
 
-- [Retries](../service-contract/references/retry.md), [consumer progress](../service-contract/references/consumers.md) or [timers](../service-contract/references/scheduling.md)
-- [Consistency](../system-design/references/state.md), [caches](../system-design/references/cache.md) or [rebuilds](../system-design/references/projections.md)
-- [Capacity](../system-design/references/load.md), [planned transitions](../system-design/references/transition.md) or [failover](../system-design/references/recovery.md)
+At the first divergence, show what each participant durably recorded, what it believes, what the caller observes, and what a restart, retry, or reconciliation recovers. If eventual completion is promised, name the progress assumption and test a permitted interruption that strands work.
 
-Lead with the verdict. Anchor findings to the proposal, consequence and smallest useful check or correction. Separate contradictions, evidence gaps and acceptable trade-offs. A clean review can end with the scope checked and remaining uncertainty.
+## Test the evidence and the complexity
+
+- **Positive control:** Change only what should permit success, holding observer and conditions fixed (a blanket refusal passes a naive safety check).
+- **Guard deletion test:** Remove a decisive guard in thought. If no observation changes, look for another guard, an unreachable history, or a weak check; during rollback, note what still limits harm if that guard stays broken.
+- **Load-bearing check:** Within the requested scope (never overriding a narrowed scope), flag services, queues, caches, or coordination whose deletion breaks no stated requirement or measured limit.
+
+## Deep-dive guides (open only if unresolved)
+
+If the trace already settles the claim, stop and write the verdict. Open a guide only when an unresolved mechanic could reverse it:
+
+- Retries, idempotency, or sync vs async replies: [retry](../service-contract/references/retry.md), [delivery](../service-contract/references/delivery.md)
+- Consumers, fencing, poison pills, timers, or outboxes/sagas: [consumers](../service-contract/references/consumers.md), [scheduling](../service-contract/references/scheduling.md), [workflow](../service-contract/references/workflow.md)
+- Service splits, write races/freshness, caches, or hot keys: [boundaries](../system-design/references/boundaries.md), [consistency](../system-design/references/state.md), [caching](../system-design/references/cache.md), [partitioning](../system-design/references/partitioning.md)
+- Rebuilds, resumable exports, capacity, overload, or backlog drain: [projections](../system-design/references/projections.md), [exports](../system-design/references/exports.md), [load](../system-design/references/load.md), [admission](../system-design/references/admission.md), [catch-up](../system-design/references/catch-up.md)
+- Failover/restore or planned cutovers: [recovery](../system-design/references/recovery.md), [transition](../system-design/references/transition.md)
+
+Lead with the verdict. Anchor each finding to the proposal section, concrete consequence, and smallest useful check or fix. Separate **contradictions**, **evidence gaps** (what remains unproven and what depends on it), **unjustified complexity** (when in scope), and **acceptable trade-offs**. A clean review ending with scope checked and remaining uncertainty is a complete outcome.

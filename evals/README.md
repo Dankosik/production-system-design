@@ -26,7 +26,7 @@ uv run --with pyyaml python evals/check.py
 
 With PyYAML already installed, use `python3 evals/check.py`. The [checker](check.py) verifies metadata, skill names, nonempty bodies, the local discovery path, local inline links, reference reachability, matching criteria and the single-line difference within each pair. It checks HTTPS link syntax only.
 
-Check client discovery separately. Start a new Codex session at the repository root and look for `system-design`, `service-contract` and `architecture-review` in the skills list. The trials below test selection from the supplied descriptions.
+Check client discovery separately. Start a new session in your Agent Skills harness (e.g. Codex, Claude Code, or Gemini/Antigravity) at the repository root and look for `system-design`, `service-contract` and `architecture-review` in the skills list. The trials below test selection from the supplied descriptions.
 
 ## Prepare two clean trials
 

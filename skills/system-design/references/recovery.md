@@ -8,7 +8,7 @@ Give the operator one reopening rule for the failures the agreement covers. Wher
 
 **Which history will the successor serve?** Trace a write and its retry record through replication, persistence and application. Retained data may still be unreadable. Health and lag alone cannot prove completeness. With gaps, identify safe service and who can accept loss or delay. Weigh remote durability for new acknowledgements against latency and availability during partitions.
 
-If multiple sites may write during a partition, try a locally legal change on each side and merge them. Can both promises still hold? Resolving a value by timestamp can erase an already acknowledged right.
+If multiple sites may write during a **split-brain** partition, try a locally legal change on each side and merge them. Can both promises still hold? **Last-write-wins (LWW)** by timestamp can erase an already acknowledged right.
 
 ## Restore across stores
 

@@ -4,9 +4,9 @@ Start with the dominant reads and the most expensive incorrect write. Identify l
 
 ## Where does the hottest key land?
 
-Map the busiest short interval to physical partitions. Follow each mutation into its secondary indexes. A well-distributed primary key can still feed one overloaded index key. Adding partitions cannot split a single serial decision.
+Map the busiest short interval to physical partitions for **hot-key** skew. Follow each mutation into its secondary indexes: a well-distributed primary key can still create a **hot partition** on a secondary index. Adding partitions cannot split a single serial decision.
 
-For each credible key, trace a common read, the most skewed write and a lookup by another key. Count partitions contacted. Include slow partitions, global ordering, page boundaries and the cost of refreshing secondary lookups. A time bucket limits history per bucket but may leave all new traffic together.
+For each credible key, trace a common read, the most skewed write and a lookup by another key. Count **scatter-gather** partitions contacted. Include slow partitions, global ordering, page boundaries and the cost of refreshing secondary lookups. A time bucket limits history per bucket but may leave all new traffic together.
 
 ## What can each partition decide alone?
 

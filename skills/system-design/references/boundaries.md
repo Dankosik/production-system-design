@@ -8,7 +8,7 @@ Start where a maintainer would find the rule from a reported failure. Which othe
 
 - A module can own a rule while sharing a transaction and deployment. Start here when the rule and data move together.
 - A separate worker process can isolate slow work or scale on its own while keeping one contract owner. Account for handoff, saturation and restart. It need not own another source of truth.
-- An autonomous service earns its boundary through a concrete difference in release cadence, trust, failure containment or capacity. Name who owns its contract, data and pager. Show a deployment it can make independently and what a dependent caller does when it is down.
-- When two services negotiate every write, require lockstep releases and fail together, test reuniting the decision. Check which isolation or independent change would be lost. Retain a useful split even when a merge would shorten the diagram.
+- An autonomous service earns a **load-bearing** boundary through a concrete difference in release cadence, trust, failure containment or capacity. Name who owns its contract, data and pager. Show a deployment it can make independently and what a dependent caller does when it is down.
+- When two services negotiate every write, require lockstep releases, and fail together (a **distributed monolith**), test reuniting the decision. Check which isolation or independent change would be lost. Retain a useful split even when a merge would shorten the diagram.
 
 For a proposed extraction draw just the crossing operations. Mark each writer and trusted reader. Price the transitional calls back to the old owner. A first step that removes a dependency can be worth shipping even if the rest of the split never happens.

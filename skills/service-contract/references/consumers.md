@@ -6,7 +6,7 @@ Decide who must receive each item. Competing workers can share one queue. Indepe
 
 Let a claim expire or a partition move while the old worker is inside an external call. The replacement completes first. Follow the old call to its destination. A local completion check may be too late to stop the effect.
 
-Keep the [business identity](retry.md) stable across attempts. Use a separate generation for [authority at the resource](../../system-design/references/recovery.md) when stale owners must be excluded. If the recipient provides neither safe repetition nor authoritative reconciliation, compare the consequences of repeating and withholding the action. State who owns unresolved work.
+Keep the [idempotency key](retry.md) stable across attempts. Use a separate monotonic **fencing token** for [authority at the resource](../../system-design/references/recovery.md) when stale owners must be excluded. If the recipient provides neither safe repetition nor authoritative reconciliation, compare the consequences of repeating and withholding the action. State who owns unresolved work.
 
 ## What does progress prove?
 
@@ -14,4 +14,4 @@ Interrupt before the effect, after it and before acknowledgement. Early acknowle
 
 For ordered input, track the first unfinished delivered item per partition. The largest completed offset can skip a gap. Check whether later effects are allowed to become visible out of order. Limit outstanding claims to work the receiver can sustain.
 
-If a record cannot be processed, what survives acknowledgement? Preserve a recoverable gap and the original identity. Hold dependent effects while independent work proceeds. Show who can correct the record, how replay survives another crash and when the history is complete. Check the replay window against duplicate protection. For a large backlog, budget [recovery capacity](../../system-design/references/catch-up.md).
+When a **poison pill** cannot be processed, what survives acknowledgement? Quarantine it to a **dead-letter** path with its original identity and a recoverable gap—preventing **head-of-line blocking** for independent work while holding dependent effects. Show who can correct the record, how replay survives another crash and when the history is complete. Check the replay window against duplicate protection. For a large backlog, budget [recovery capacity](../../system-design/references/catch-up.md).

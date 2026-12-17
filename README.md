@@ -6,12 +6,12 @@ Three Agent Skills for designing distributed systems, defining service contracts
 
 | Skill | Example request |
 | --- | --- |
-| [`$system-design`](skills/system-design/SKILL.md) | “We're building a booking system. Sellers can change availability until payment. Which decisions belong in the same transaction?” |
-| [`$system-design`](skills/system-design/SKILL.md) | “Two teams have to release quota rules and usage tracking together. Should we merge the services or transfer write authority? Old clients will remain active for two weeks.” |
-| [`$system-design`](skills/system-design/SKILL.md) | “Our edge cache survived the outage, but a user saw the old address after saving. Which reads can we still serve?” |
-| [`$service-contract`](skills/service-contract/SKILL.md) | “The reply to a settings update got lost. Can the SDK retry if another tab has changed the same setting?” |
-| [`$service-contract`](skills/service-contract/SKILL.md) | “Two workers picked up the same job. Which one may publish the result? What if neither runs tomorrow?” |
-| [`$architecture-review`](skills/architecture-review/SKILL.md) | “Does this ADR guarantee recovery without gaps? Check that claim against the diagram and test results. Keep the review scoped to recovery.” |
+| [`system-design`](skills/system-design/SKILL.md) | “We're building a booking system. Sellers can change availability until payment. Which decisions belong in the same transaction?” |
+| [`system-design`](skills/system-design/SKILL.md) | “Two teams have to release quota rules and usage tracking together. Should we merge the services or transfer write authority? Old clients will remain active for two weeks.” |
+| [`system-design`](skills/system-design/SKILL.md) | “Our edge cache survived the outage, but a user saw the old address after saving. Which reads can we still serve?” |
+| [`service-contract`](skills/service-contract/SKILL.md) | “The reply to a settings update got lost. Can the SDK retry if another tab has changed the same setting?” |
+| [`service-contract`](skills/service-contract/SKILL.md) | “Two workers picked up the same job. Which one may publish the result? What if neither runs tomorrow?” |
+| [`architecture-review`](skills/architecture-review/SKILL.md) | “Does this ADR guarantee recovery without gaps? Check that claim against the diagram and test results. Keep the review scoped to recovery.” |
 
 ## Use locally
 
@@ -20,7 +20,7 @@ git clone https://github.com/Dankosik/production-system-design.git
 cd production-system-design
 ```
 
-Open a new Codex session at the repository root. [`.agents/skills`](.agents/skills) points to [skills](skills), so you can mention a skill by name or describe the decision in your own words. No profile installation is required.
+Open a new session in any Agent Skills-compatible harness (Codex, Claude Code, Gemini/Antigravity, Cursor, etc.) at the repository root. [`.agents/skills`](.agents/skills) points to [skills](skills), so the agent discovers `system-design`, `service-contract`, and `architecture-review` from their descriptions—or you can invoke a skill explicitly (e.g. `$system-design` in Codex or `/system-design` where supported). No profile installation is required.
 
 For work in another project, give the agent a readable path to the relevant `SKILL.md`. This also works if your checkout does not support symbolic links. Keep all three folders together under `skills/` so that relative references resolve. The skills work without Python or the evaluation suite.
 

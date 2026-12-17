@@ -1,19 +1,19 @@
 # Should this stay in one context?
 
-Keep narrow, reversible or tightly coupled work in one context. Decisions that share an invariant, write authority or caller promise belong together; do not split parts of the same design across parallel authors who will embed conflicting assumptions.
+Keep narrow, reversible, or tightly coupled work in one context. Decisions sharing an invariant, write authority, or caller promise belong together—never split parts of one design across parallel authors who will embed conflicting assumptions.
 
-Split read-only investigation across fresh contexts only when delegation is authorized and disjoint primary sources or orthogonal uncertainties that could reverse the decision would crowd one window or anchor early thinking.
+## Parallel evidence gathering
 
-## Scope each delegated track
+Split read-only investigation only when delegation is authorized and disjoint primary sources or orthogonal uncertainties would crowd one window or anchor early thinking. Frame each track around one unresolved question that could reverse the decision (not a technology layer or role). Give each track a **fresh context window**, explicit scope and exclusions, primary sources, and what evidence settles the question; ask for primary-source facts, decisive traces, and explicit **unread gaps**.
 
-Frame each track around an unresolved question whose answer could change the commitment, not around a technology layer or specialist role. Give it a fresh context window, explicit scope and exclusions, primary sources and what evidence would settle the question. Ask for primary-source facts, decisive traces and explicit unread gaps rather than guesses or speculative additions.
+## Independent review and alternatives
 
-Before locking a hard-to-reverse fork or to challenge a fixed proposal, use the [independent handoff](handoff.md). A checkpoint or scoped investigation alone cannot establish independence.
+Before locking a hard-to-reverse fork or testing a fixed proposal, run a single-pass read-only check in a **fresh context window** (no inherited history). Supply only the original task, immutable snapshot, contract, scope/permissions, primary sources, and raw observations or symptoms; omit author history, preferred design, diagnosis, self-review, and expected verdict. Pick only what fits:
 
-## Keep the decision coherent and current
+- **Unanchored alternative:** Propose a viable allocation under the same constraints (including keeping or simplifying the current path) with its decisive trace, cost, and breaking condition.
+- **Critic:** Test the disputed promise against the fixed proposal and return the smallest reachable violation or evidence limit ([architecture review](../../architecture-review/SKILL.md) covers a whole proposal).
+- **Selector:** Compare anonymous fixed candidates against the same observations; show what survives, what cannot be combined, and what remains unproven.
 
-The coordinator owns scope, evidence and synthesis. Verify decisive claims against primary sources directly. Agreement, confidence or back-and-forth debate between agents is not evidence; treat unfinished or missing tracks as unread gaps, never confirmation. When combining findings or revising after critique, reconcile the changed full path against earlier sections and drop any proposed mechanism that has no failing promise without it.
+## Synthesis and fallback
 
-In long work keep a compact record in the conversation or an authorized artifact. Preserve the original request, source pointers with versions, constraints, observed facts, assumptions, accepted decisions and dependencies, rejected alternatives with reasons, open questions and owners. On resumption verify moving sources. When a premise changes, reopen only dependent decisions, scenarios and handoff material. Preserve unaffected evidence.
-
-If delegation is unavailable or unauthorized, work serially in order of highest reversal risk, keep compact checkpoints, stop once the deciding constraint settles and label any unchecked proposal self-review with required independent checks pending.
+The coordinator owns scope and synthesis. Verify decisive claims against primary sources directly: agent agreement or debate is not evidence, and missing or unfinished tracks are **unread gaps**, never confirmation. Reconcile revisions across the full path, drop any mechanism whose deletion breaks no promise, route changed promises to the accountable owner, and re-check affected paths on the final version. In long work, keep compact notes of source versions, accepted choices, and open gaps, reopening only dependent parts when a premise changes. If delegation is unavailable or unauthorized, work serially by highest reversal risk and label unchecked proposals **self-review** with independent checks pending.

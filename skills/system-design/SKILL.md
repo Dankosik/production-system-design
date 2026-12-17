@@ -1,35 +1,40 @@
 ---
 name: system-design
 description: >-
-  Design or change a distributed system. Use for service boundaries, removing a
-  blocking call, stale reads and caches, sharding, overload, failover, rebuilding
-  data or resuming an export, and moving write authority between services.
+  Design or change a distributed system. Use for service boundaries, write races
+  and consistency, stale reads and caches, sharding, capacity and overload,
+  backlog recovery, failover, rebuilding projections, resumable exports, and
+  moving write authority.
 ---
 
 # System design
 
-What can a user safely do after the reply? Start with the [decision and evidence](references/decision.md). Locate the operation that earns that reply and its owner.
+What can a caller safely do after the reply? Locate the operation that earns that promise and its owner.
 
-For a new system, sketch the smallest end-to-end path. What must change together? What can wait? In an existing system follow one real call through storage and background work. Keep a working path in contention.
+**Ground rules:** Read-only analysis—advice grants no permission to edit, deploy, replay, or experiment; protect private data. Check available contracts, callers, schemas, and config before asking, and separate observed facts, documented guarantees, assumptions, and requirements. Ground to stated requirements and measured or given load—not speculative scale. Keep every service, queue, cache, or extra store **load-bearing**: add one only if deleting it breaks a required promise or measured limit. Keeping a sound design is valid.
+
+For a new system, sketch the smallest end-to-end path: what must commit together and what can wait? In an existing system, trace one real call through storage and background work and keep a working path in contention.
 
 ## What could reverse the decision?
 
-If only response timing changes, [compare waiting and deferral](../service-contract/SKILL.md) for existing callers and a stronger future promise. For a fixed proposal use [architecture review](../architecture-review/SKILL.md).
+Stop if supplied facts already settle the choice. Follow a guide only when an unresolved distinction could reverse the decision:
 
+- Lost replies, idempotency, sync vs async delivery, consumers, timers, outboxes, or sagas? [Service contract](../service-contract/SKILL.md)
+- Fixed proposal, ADR, RFC, or migration to test? [Architecture review](../architecture-review/SKILL.md)
 - Who must release together? [Boundaries](references/boundaries.md)
-- Can both writers win or reads regress? [Consistency](references/state.md)
-- Can we reuse this value? [Caching](references/cache.md)
+- Write races, write skew, or read freshness? [Consistency](references/state.md)
+- Can we reuse this value safely? [Caching](references/cache.md)
 - Where does the hottest key land? [Storage and partitioning](references/partitioning.md)
 - Can we rebuild from history? [Projections](references/projections.md)
 - Can a reader resume or lose access? [Exports](references/exports.md)
-- What limits throughput or latency? [Load](references/load.md)
-- Can callers overload the dependency? [Admission and retries](references/admission.md)
-- Can old work finish on time? [Catch-up](references/catch-up.md)
-- Can a standby take writes? [Recovery](references/recovery.md)
-- Can we reverse a planned cutover? [Transition](references/transition.md)
+- What limits throughput or tail latency? [Load](references/load.md)
+- Can callers or retries overload a dependency? [Admission and retries](references/admission.md)
+- Can backlog drain while new work arrives? [Catch-up](references/catch-up.md)
+- Can a standby take writes or restore cleanly? [Recovery](references/recovery.md)
+- Can we move authority or reverse a cutover? [Transition](references/transition.md)
 
 ## How much work is warranted?
 
-A reversible local choice may need only a recommendation and its limit. [Compare](references/compare.md) competing allocations of responsibility. As harm, uncertainty, team count or reversal cost grows, challenge the decisive assumption. When disjoint sources, multiple uncertainties, long work or high reversal cost warrant splitting attention, structured checkpoints or independent checks, use [coordination](references/coordination.md).
+A reversible local choice needs only a recommendation, its price, remaining risk, and what would change it. [Compare](references/compare.md) competing allocations of responsibility when options remain viable. For disjoint primary sources, high reversal cost, or independent critique, use [coordination](references/coordination.md).
 
-Choose the view that settles the question. Before handing off a larger design, reconcile diagrams, contracts, failure outcomes and rollout as the next service owner and the person on call. Return changes of guarantee to their owner.
+Lead with the decision or open choice. Before handing off a larger design, reconcile diagrams, contracts, failure outcomes, and rollout as the next service owner and on-call engineer. Return any change of guarantee to its owner.

@@ -12,4 +12,4 @@ Independent reactions to a fact can proceed without a central workflow. For a re
 
 A saga exposes intermediate commits. Try another operation while the first is unfinished. Which rights must be reserved, conditional or withheld? A compensating action is another fallible business operation. Establish the outcome of an uncertain action before undoing it or use a protocol safe under either outcome. Show what cannot be reversed.
 
-Follow the last externally observable effect. Where is the durable evidence of completion, refusal or unresolved work? Give the operator a way to compare both sides, resume only the missing obligation under the original identity and escalate an irreconcilable result.
+Follow the last externally observable effect. Where is the durable evidence of completion, refusal or unresolved work? Give the operator a way to compare both sides, resume only the missing obligation under the original **idempotency key** and escalate an irreconcilable result.
