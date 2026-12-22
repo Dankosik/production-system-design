@@ -38,7 +38,7 @@ In both cases, a lost reply leaves the outcome uncertain. The store can recover 
 
 ## Evaluation
 
-The [evaluation guide](evals/README.md) covers package validation and 30 tasks with separate grading criteria. Eight pairs vary just one condition. Compare runs with and without the skills, grade anonymous answers and inspect which files the agent opened.
+The [evaluation guide](evals/README.md) covers package validation and 32 tasks with separate grading criteria. Nine pairs vary just one condition. Compare runs with and without the skills, grade anonymous answers and inspect which files the agent opened.
 
 ## License
 

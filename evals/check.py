@@ -72,7 +72,7 @@ print(f"{len(external)} unique HTTPS links (syntax only)")
 tasks = root / "evals/tasks"
 for task in tasks.glob("*.md"):
     require((root / "evals/criteria" / task.name).is_file(), task, "missing rubric")
-for start in (1, 7, 9, 11, 13, 15, 17, 19):
+for start in (1, 7, 9, 11, 13, 15, 17, 19, 31):
     pair = [tasks / f"{n:02}.md" for n in (start, start + 1)]
     first, second = [path.read_text(encoding="utf-8").splitlines() for path in pair]
     require(len(first) == len(second) and sum(a != b for a, b in zip(first, second)) == 1,

@@ -15,6 +15,7 @@ Use these [tasks](tasks) to compare architectural decisions and the amount of wo
 | 19–20 | Live values versus a fixed export |
 | 21–25 | Retry amplification, partitioning, rebuilding views, admission and access |
 | 26–30 | Quorum reads, ownership transfer, cache economics, multi-store recovery and cancellation |
+| 31–32 | Closed standard lookup versus open-ended merchant variation |
 
 ## Check the package
 

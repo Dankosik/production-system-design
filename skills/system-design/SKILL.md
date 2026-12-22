@@ -1,10 +1,10 @@
 ---
 name: system-design
 description: >-
-  Design or change a distributed system. Use for service boundaries, write races
-  and consistency, stale reads and caches, sharding, capacity and overload,
-  backlog recovery, failover, rebuilding projections, resumable exports, and
-  moving write authority.
+  Design or change a distributed system. Use for service boundaries, code vs
+  data/model rules, write races and consistency, stale reads and caches,
+  sharding, capacity and overload, backlog recovery, failover, rebuilding
+  projections, resumable exports, and moving write authority.
 ---
 
 # System design
@@ -22,6 +22,7 @@ Stop if supplied facts already settle the choice. Follow a guide only when an un
 - Lost replies, idempotency, sync vs async delivery, consumers, timers, outboxes, or sagas? [Service contract](../service-contract/SKILL.md)
 - Fixed proposal, ADR, RFC, or migration to test? [Architecture review](../architecture-review/SKILL.md)
 - Who must release together? [Boundaries](references/boundaries.md)
+- Must code ship for new tenants, verticals, schemas, or phrasing? [Variation and mechanisms](references/variation.md)
 - Write races, write skew, or read freshness? [Consistency](references/state.md)
 - Can we reuse this value safely? [Caching](references/cache.md)
 - Where does the hottest key land? [Storage and partitioning](references/partitioning.md)
